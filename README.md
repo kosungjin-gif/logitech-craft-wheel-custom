@@ -1,4 +1,4 @@
-# CraftCrown
+# 로지텍 크레프트 키보드 휠 기능 커스텀 (CraftCrown)
 
 Logitech Craft 키보드의 크라운(왼쪽 위 휠)을 원하는 기능으로 바꿔 주는 상주 프로그램입니다.
 로그인할 때 자동으로 실행됩니다 (`~/Library/LaunchAgents/com.kyeokyeo.craftcrown.plist`).
