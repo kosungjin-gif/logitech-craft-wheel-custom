@@ -1,0 +1,90 @@
+{
+  "apps" : {
+    "ai.storyteller.designcraft" : {
+      "press_rotate_left" : {
+        "keys" : "cmd+-",
+        "type" : "keys"
+      },
+      "press_rotate_right" : {
+        "keys" : "cmd+=",
+        "type" : "keys"
+      }
+    },
+    "ai.storyteller.figcraft" : {
+      "press_rotate_left" : {
+        "keys" : "cmd+-",
+        "type" : "keys"
+      },
+      "press_rotate_right" : {
+        "keys" : "cmd+=",
+        "type" : "keys"
+      }
+    },
+    "com.apple.Photos" : {
+      "press_rotate_left" : {
+        "keys" : "cmd+-",
+        "type" : "keys"
+      },
+      "press_rotate_right" : {
+        "keys" : "cmd+=",
+        "type" : "keys"
+      }
+    },
+    "com.apple.Preview" : {
+      "hold" : {
+        "speed" : 1.5,
+        "type" : "pan"
+      },
+      "press" : {
+        "type" : "none"
+      },
+      "press_rotate_left" : {
+        "amount" : -0.050000000000000003,
+        "type" : "zoom"
+      },
+      "press_rotate_right" : {
+        "amount" : 0.050000000000000003,
+        "type" : "zoom"
+      }
+    },
+    "com.google.Chrome" : {
+      "press_rotate_left" : {
+        "keys" : "ctrl+shift+tab",
+        "type" : "keys"
+      },
+      "rotate_left" : {
+        "dy" : 60,
+        "type" : "scroll"
+      },
+      "rotate_right" : {
+        "dy" : 60,
+        "type" : "scroll"
+      }
+    }
+  },
+  "default" : {
+    "hold" : {
+      "type" : "none"
+    },
+    "press" : {
+      "key" : "play",
+      "type" : "media"
+    },
+    "press_rotate_left" : {
+      "amount" : 0.050000000000000003,
+      "type" : "zoom"
+    },
+    "press_rotate_right" : {
+      "amount" : -0.050000000000000003,
+      "type" : "zoom"
+    },
+    "rotate_left" : {
+      "dy" : 60,
+      "type" : "scroll"
+    },
+    "rotate_right" : {
+      "dy" : -60,
+      "type" : "scroll"
+    }
+  }
+}
