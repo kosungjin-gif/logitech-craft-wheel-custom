@@ -3,6 +3,23 @@
 Logitech Craft 키보드의 크라운(왼쪽 위 휠)을 원하는 기능으로 바꿔 주는 상주 프로그램입니다.
 로그인할 때 자동으로 실행됩니다 (`~/Library/LaunchAgents/com.kyeokyeo.craftcrown.plist`).
 
+## 필요한 것
+
+- macOS (Xcode Command Line Tools — `xcode-select --install`)
+- **블루투스로 연결한** Logitech Craft 키보드 (제품 ID `0xB350`).
+  USB 수신기(Unifying)로 연결한 경우는 확인하지 않았습니다.
+- Logi Options+ 는 꺼 두어야 합니다. 크라운 모드를 자기 방식으로 바꿔 버립니다.
+
+## 설치
+
+```bash
+git clone https://github.com/kosungjin-gif/CraftCrown.git ~/CraftCrown
+cd ~/CraftCrown && ./install.sh
+```
+
+처음 실행하면 **시스템 설정 → 개인정보 보호 및 보안**에서 **손쉬운 사용**과 **입력 모니터링**에 CraftCrown 을 켜 주세요.
+설정 파일 위치는 `~/CraftCrown/config.json` 으로 고정되어 있으니 이 경로에 받아 주세요.
+
 ## 설정 바꾸기
 
 메뉴 막대의 다이얼 아이콘 → **크라운 설정…** 에서 앱별로 바꾸고 **저장**하면 바로 적용됩니다.
@@ -50,3 +67,12 @@ Logitech Craft 키보드의 크라운(왼쪽 위 휠)을 원하는 기능으로 
 프로그램은 Craft의 소비자 리포트(0x03)로 크라운 신호만 골라내고, 시스템으로 가는 볼륨·재생 이벤트는 막은 뒤
 설정된 동작을 대신 실행합니다. 일반 키 입력(리포트 0x01)은 읽지 않습니다.
 Logi Options+는 크라운을 다른 모드로 바꿔 버리므로 자동 실행을 꺼 두었습니다 (`launchctl disable`).
+
+## 참여하기
+
+버그 제보나 기능 제안은 Issues 에, 코드 수정은 Pull Request 로 보내 주세요.
+`./install.sh` 는 빌드 후 자가검사(`test/selftest.swift`)를 통과해야 설치됩니다.
+
+## 라이선스
+
+[MIT](LICENSE)
