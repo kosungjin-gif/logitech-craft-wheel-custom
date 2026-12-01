@@ -13,7 +13,7 @@ Logitech Craft 키보드의 크라운(왼쪽 위 휠)을 원하는 기능으로 
 ## 설치
 
 ```bash
-git clone https://github.com/kosungjin-gif/CraftCrown.git ~/CraftCrown
+git clone https://github.com/kosungjin-gif/logitech-craft-wheel-custom.git ~/CraftCrown
 cd ~/CraftCrown && ./install.sh
 ```
 
