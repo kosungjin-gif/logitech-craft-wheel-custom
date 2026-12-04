@@ -372,6 +372,10 @@ final class SettingsController: NSObject {
 /// 설정 ↔ JSON 왕복이 값을 잃지 않는지 확인 (./install.sh 가 빌드 전에 실행)
 @_cdecl("craftcrown_selftest")
 public func craftcrownSelfTest() -> Int32 {
+    // 크라운(다음 리포트 0~30ms) vs 키보드 볼륨 키(90ms 이상) 구별
+    guard isCrownRotation(pendingAt: 0, now: 0.015), !isCrownRotation(pendingAt: 0, now: 0.09) else {
+        print("selftest 실패: 크라운/볼륨 키 구별"); return 1
+    }
     let sample: [String: Any] = [
         "default": ["rotate_right": ["type": "scroll", "dy": -60], "rotate_left": ["type": "scroll", "dy": 60],
                     "press": ["type": "media", "key": "play"], "press_rotate_right": ["type": "none"],

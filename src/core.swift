@@ -255,11 +255,27 @@ func crownUsage(_ usage: UInt8) {
     }
 }
 
+// 키보드 볼륨 키(F12 등)도 크라운과 똑같이 E9/EA 를 보냄. 구별: 크라운은 다음 리포트가 40ms 안에 옴,
+// 손가락으로 누른 키는 90ms 이상 뒤에 옴. 그래서 E9/EA 는 다음 리포트를 보고 나서 크라운인지 정함.
+let crownGap: CFAbsoluteTime = 0.04
+var pendingRotation: (usage: UInt8, at: CFAbsoluteTime)?
+var lastCrownRotation: CFAbsoluteTime = 0   // 크라운 회전으로 확정된 시각 (이벤트 탭이 씀)
+
+func isCrownRotation(pendingAt: CFAbsoluteTime, now: CFAbsoluteTime) -> Bool { now - pendingAt < crownGap }
+
 // 누름 해제 판별: 0xCD 가 안 보이는 리포트가 오면 해제
 func handleConsumerReport(_ bytes: [UInt8]) {
     let usages = bytes.dropFirst()
     let hasPress = usages.contains(0xCD)
-    for u in usages where u != 0 && u != 0xCD { crownUsage(u) }
+    let now = CFAbsoluteTimeGetCurrent()
+    if let p = pendingRotation {
+        pendingRotation = nil
+        if isCrownRotation(pendingAt: p.at, now: now) { lastCrownRotation = now; crownUsage(p.usage) }
+        else if debug { log("키보드 볼륨 키로 판단 → 그대로 통과") }
+    }
+    for u in usages where u != 0 && u != 0xCD {
+        if u == 0xE9 || u == 0xEA { pendingRotation = (u, now) } else { crownUsage(u) }
+    }
     if hasPress { crownUsage(0xCD) }
     lastCrownReport = CFAbsoluteTimeGetCurrent()
     if pressed && !hasPress {
@@ -286,6 +302,7 @@ func onReport(_ report: UnsafeMutablePointer<UInt8>, _ len: Int) {
     let id = report[0]
     if id == 0x01 { return }                      // 일반 키 입력: 절대 보지 않음
     let bytes = Array(UnsafeBufferPointer(start: report, count: len))
+    if debug && id != 0x03 { log("report " + bytes.map { String(format: "%02x", $0) }.joined(separator: " ")) }
     if id == 0x03 {
         if debug { log("consumer " + bytes.map { String(format: "%02x", $0) }.joined(separator: " ")) }
         handleConsumerReport(bytes)
@@ -365,12 +382,14 @@ let tapCallback: CGEventTapCallBack = { _, type, event, _ in
     guard crownSystemKeys.contains(key) else { return Unmanaged.passUnretained(event) }
 
     let now = CFAbsoluteTimeGetCurrent()
-    if now - lastCrownReport < window { return nil }   // 방금 크라운 신호가 있었음 → 막기
+    // 볼륨은 "크라운 회전으로 확정"된 것만 막음 (키보드 볼륨 키는 통과), 재생은 크라운 신호 기준
+    func crownTime() -> CFAbsoluteTime { key == 16 ? lastCrownReport : lastCrownRotation }
+    if now - crownTime() < window { return nil }   // 방금 크라운 신호가 있었음 → 막기
 
-    // 크라운 신호가 아직 안 왔을 수도 있으니 잠깐 붙잡았다가, 크라운 것이 아니면 다시 보냄
+    // 크라운 확정은 최대 40ms 뒤에 나니 잠깐 붙잡았다가, 크라운 것이 아니면 다시 보냄
     let data1 = ns.data1, flags = ns.modifierFlags.rawValue
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
-        if lastCrownReport >= now - 0.02 { return }       // 크라운 것이었음 → 버림
+        if crownTime() >= now - 0.02 { return }       // 크라운 것이었음 → 버림
         repostSystemEvent(data1, flags)
     }
     return nil
